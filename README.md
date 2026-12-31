@@ -1,38 +1,66 @@
-# <span style="color:magenta; size : 20px"> Math-Skills </span>
+# Math Skills — Zone01
 
-### <span style="color:pink"> Objectives
-The purpose of this project is to calculate key statistical metrics from a dataset, specifically:
-- Average
-- Median
-- Variance
-- Standard Deviation
+A small Go command-line program for calculating descriptive statistics from numerical data. The exercise separates file parsing and output formatting from reusable statistical functions.
 
-The program must read numerical data from a file and compute the statistics mentioned above. The data file should contain one value per line.
-Each line represents a value in the statistical population.
+## Supported statistics
 
-### <span style="color:pink"> Author 
+| Metric | Calculation |
+| --- | --- |
+| Average | Sum divided by the number of values |
+| Median | Middle value of a sorted copy, or mean of its two middle values |
+| Variance | Mean squared deviation from the average (population variance) |
+| Standard deviation | Square root of the population variance |
 
-- Hasnae Lamrani
+## Run
 
-### <span style="color:pink"> How to run ?
+Requires the Go toolchain (the module declares Go 1.22.3).
 
-To run your program, use the following command if your project is implemented in Go:
-```
-$ go run . data.txt
-```
-After reading the file, your program should execute the calculations and print the results in the following format (example values are provided):
-```
-Average: 35
-Median: 4
-Variance: 5
-Standard Deviation: 65
+```bash
+git clone https://github.com/oldvibe/Zone-01-mathskills.git
+cd Zone-01-mathskills
+go run main.go data.txt
 ```
 
-### <span style="color:pink"> How to test ?
+Use `main.go` explicitly because the repository also contains a separate entry point in `test.go`.
 
-- After downloading the file of test.
+A simple input file contains one number per line:
 
-- To be able to run this script you need to have installed locally
- [`docker-engine`](https://docs.docker.com/engine/install/)
+```text
+1
+2
+3
+4
+5
+```
 
-- Run the script with `./bin/math-skills`or `./run.sh math-skills`. The `<bin/math-skills>` must be inside the `/bin` directory, then run the program with the created file *data.txt* by the previous command.
+Expected output:
+
+```text
+Average: 3
+Median: 3
+Variance: 2
+Standard Deviation: 1
+```
+
+The CLI accepts whitespace-separated float values, skips invalid tokens, limits processing to the first 1,000 valid numbers and rounds the four computed results to integers. The input must contain at least one valid number.
+
+## Repository structure
+
+- [main.go](main.go): argument handling, file parsing and formatting.
+- [functions/](functions/): independent mean, median, variance and standard-deviation functions.
+- [data.txt](data.txt): sample input.
+- [test.go](test.go): standalone comparison runner for an external exercise evaluator.
+
+## Testing
+
+The original evaluator is supplied separately from this repository. Its `bin/math-skills` command (or the supplied `./run.sh math-skills` wrapper) generates `data.txt` and expected output. Docker Engine may be required by that evaluator. The included runner invokes `go build main.go`, compares generated reference output with the student program, and stops on a mismatch:
+
+```bash
+go run test.go
+```
+
+Run the comparison runner only after installing the external evaluator at the expected path.
+
+## Attribution
+
+Author credited in the original exercise README: Hasnae Lamrani.
